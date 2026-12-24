@@ -6,6 +6,8 @@
   <meta name="google-site-verification" content="RT9l2eoccD1kMQM5Ad-uJStDQUdoz1zDVmlB_jUlMN0" />
   <meta name="google-adsense-account" content="ca-pub-1082521700765876">
 <title>TemplesGuide - 240 Temples All India | Timings, History, Routes</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#ff6b00">
 <meta name="description" content="240 temples in India with history, timings, routes, buses, trains, flights, cabs, hotels and hospitals near temple.">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1082521700765876"
      crossorigin="anonymous"></script>
@@ -78,6 +80,7 @@ footer a{color:#ffcc80}
 <button onclick="setService('fuel',this)">⛽ Fuel Stations</button>
 <button onclick="openTrendingShorts()" style="background:#ff0000;color:#fff"> 🔥 Daily Trending Temple Shorts</button>
 <button onclick="openTempleNews()" style="background:#1565c0;color:#fff">📰 Daily Temple News</button>
+<button id="installBtn" onclick="installApp()" style="background:#2e7d32;color:#fff">📱 Download App</button>
 </div>
 
 <div class="seasons">
@@ -612,6 +615,18 @@ document.getElementById('dailyBanner').innerHTML=`
   }
   if(typeof render==='function') render();
   if(box) box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+  let installPrompt;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  installPrompt=e;
+});
+function installApp(){
+  if(installPrompt){
+    installPrompt.prompt();
+  }else{
+    alert('Click the browser menu (⋮) and select "Add to Home screen" / "Install app"');
+  }
 }
 render();
 </script>
