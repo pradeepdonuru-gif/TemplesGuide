@@ -601,8 +601,18 @@ let todaySpecial=dailySpecial[new Date().getDay()];
 document.getElementById('dailyBanner').innerHTML=`
 <h2>${todaySpecial.title}</h2>
 <p>${todaySpecial.text}</p>
-<button onclick="document.getElementById('search').value='${todaySpecial.search}';render();window.scrollTo(0,600)">View Temples →</button>
+<button onclick="viewDailyTemples('${todaySpecial.search}')">View Temples →</button>
 `;
+  function viewDailyTemples(word){
+  let box=document.querySelector('#search,#searchInput,input[type="search"],input[placeholder*="Search"],input[placeholder*="search"]');
+  if(box){
+    box.value=word;
+    box.dispatchEvent(new Event('input',{bubbles:true}));
+    box.dispatchEvent(new Event('keyup',{bubbles:true}));
+  }
+  if(typeof render==='function') render();
+  if(box) box.scrollIntoView({behavior:'smooth',block:'center'});
+}
 render();
 </script>
 </body>
