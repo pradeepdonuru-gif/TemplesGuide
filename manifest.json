@@ -1,0 +1,15 @@
+{
+  "name": "Temples Guide",
+  "short_name": "Temples Guide",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ff6b00",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/619/619032.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
