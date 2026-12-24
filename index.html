@@ -70,6 +70,7 @@ footer a{color:#ffcc80}
 <button onclick="setService('cabs',this)">🚖 Cabs</button>
 <button onclick="setService('hotels',this)">🏨 Hotels</button>
 <button onclick="setService('hospitals',this)">🏥 Hospitals</button>
+<button onclick="setService('fuel',this)">⛽ Fuel Stations</button>
 </div>
 
 <div class="seasons">
@@ -447,7 +448,7 @@ function resetRender(){visibleCount=24;render();}
 function loadMore(){visibleCount+=24;render();}
 
 function serviceName(){
-  return {temples:'🛕 Temple Search',routes:'🧭 Exact Route',buses:'🚌 Bus Route',trains:'🚆 Trains',flights:'✈️ Flights',cabs:'🚖 Cab Route',hotels:'🏨 Hotels',hospitals:'🏥 Hospitals'}[currentService];
+  return {temples:'🛕 Temple Search',routes:'🧭 Exact Route',buses:'🚌 Bus Route',trains:'🚆 Trains',flights:'✈️ Flights',cabs:'🚖 Cab Route',hotels:'🏨 Hotels',hospitals:'🏥 Hospitals',fuel:'⛽ Fuel Stations'}[currentService];
 }
 function serviceLink(t){
   let place=encodeURIComponent(t.name+' '+t.city+' '+t.state);
@@ -461,7 +462,8 @@ function serviceLink(t){
     flights:'https://www.google.com/travel/flights?q=flights+to+'+city,
     cabs:'https://www.google.com/maps/dir/?api=1&origin='+origin+'&destination='+place+'&travelmode=driving',
     hotels:'https://www.booking.com/searchresults.html?ss='+city+'&aid=4749214',
-    hospitals:'https://www.google.com/maps/search/hospital+near+'+place
+    hospitals:'https://www.google.com/maps/search/hospital+near+'+place,
+    fuel:'https://www.google.com/maps/search/petrol+pump+fuel+station+near+'+place
   };
   return links[currentService];
 }
@@ -547,6 +549,7 @@ async function openTemple(id){
       <a style="background:#ef6c00" target="_blank" href="https://wa.me/918247679346?text=${encodeURIComponent('Hi, I need cab to '+t.name+', '+t.city)}">🚖 Book Cab</a>
       <a style="background:#003580" target="_blank" href="https://www.booking.com/searchresults.html?ss=${city}&aid=4749214">🏨 Hotels</a>
       <a style="background:#c62828" target="_blank" href="https://www.google.com/maps/search/hospital+near+${place}">🏥 Hospitals</a>
+      <a style="background:#f57f17" target="_blank" href="https://www.google.com/maps/search/petrol+pump+fuel+station+near+${place}">⛽ Fuel Stations</a>
       <a style="background:#ff0000" target="_blank" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t.name+' '+t.city+' temple video')}">▶ Temple Video</a>
     </div>
     <p style="font-size:12px;color:#666">Festival days lo timings marachu, velle mundu official temple information check cheyandi.</p>`;
