@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
-Sitemap: https://templeyatra.netlify.app/sitemap.xml
+Sitemap: https://templesguide.vercel.app/sitemap.xml
 
 User-agent: Mediapartners-Google
 Allow: /
