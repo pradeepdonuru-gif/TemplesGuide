@@ -44,6 +44,10 @@ header p{margin:7px 0}
 #loadBtn{padding:13px 30px;border:0;border-radius:25px;background:#ff6b00;color:#fff;font-weight:bold;cursor:pointer}
 footer{background:#222;color:#fff;text-align:center;padding:20px;margin-top:18px}
 footer a{color:#ffcc80}
+  #dailyBanner{max-width:1100px;margin:15px auto;padding:18px;border-radius:18px;background:linear-gradient(135deg,#ff6b00,#d84315);color:#fff;text-align:center;box-shadow:0 5px 15px #0003}
+#dailyBanner h2{margin:0;font-size:24px}
+#dailyBanner p{margin:6px 0 12px}
+#dailyBanner button{background:#fff;color:#d84315;border:0;padding:10px 18px;border-radius:25px;font-weight:bold;cursor:pointer}
 </style>
 </head>
 <body>
@@ -52,6 +56,7 @@ footer a{color:#ffcc80}
 <h1>🛕 TemplesGuide</h1>
 <p><b>240 Temples All India</b></p>
 <p>History | Timings | Routes | Buses | Trains | Flights | Cabs | Hotels | Hospitals</p>
+<div id="dailyBanner"></div>
 </header>
 
 <div id="translateBox">
@@ -581,6 +586,23 @@ window.onclick=function(e){
   let q=encodeURIComponent('temple darshan news India');
   window.open('https://news.google.com/search?q='+q+'&hl=en-IN&gl=IN&ceid=IN:en','_blank');
 }
+  const dailySpecial=[
+ {day:'Sunday',title:'☀️ Sunday Special - Surya Temples',text:'Today visit famous Surya and Vishnu temples',search:'Surya'},
+ {day:'Monday',title:'🔱 Monday Special - Shiva Temples',text:'Somavaram special Shiva darshan',search:'Shiva'},
+ {day:'Tuesday',title:'🚩 Tuesday Special - Hanuman Temples',text:'Mangalavaram Hanuman darshan special',search:'Hanuman'},
+ {day:'Wednesday',title:'🐘 Wednesday Special - Ganesh Temples',text:'Budhavaram Ganesh darshan special',search:'Ganesh'},
+ {day:'Thursday',title:'🪔 Thursday Special - Sai Baba and Guru Temples',text:'Guruvaram Sai Baba darshan special',search:'Sai Baba'},
+ {day:'Friday',title:'🌺 Friday Special - Devi Temples',text:'Sukravaram Ammavari darshan special',search:'Devi'},
+ {day:'Saturday',title:'🛕 Saturday Special - Venkateswara Temples',text:'Sanivaram Venkateswara darshan special',search:'Venkateswara'}
+];
+
+let todaySpecial=dailySpecial[new Date().getDay()];
+
+document.getElementById('dailyBanner').innerHTML=`
+<h2>${todaySpecial.title}</h2>
+<p>${todaySpecial.text}</p>
+<button onclick="document.getElementById('search').value='${todaySpecial.search}';render();window.scrollTo(0,600)">View Temples →</button>
+`;
 render();
 </script>
 </body>
