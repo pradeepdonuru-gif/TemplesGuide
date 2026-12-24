@@ -71,6 +71,7 @@ footer a{color:#ffcc80}
 <button onclick="setService('hotels',this)">🏨 Hotels</button>
 <button onclick="setService('hospitals',this)">🏥 Hospitals</button>
 <button onclick="setService('fuel',this)">⛽ Fuel Stations</button>
+<button onclick="openTrendingShorts()" style="background:#ff0000;color:#fff"> Trending Shorts</button>
 </div>
 
 <div class="seasons">
@@ -568,6 +569,13 @@ async function openTemple(id){
 window.onclick=function(e){
   if(e.target===document.getElementById('modal'))document.getElementById('modal').style.display='none';
 };
+  function openTrendingShorts(){
+  let today=new Date().toLocaleDateString('en-IN',{
+    day:'numeric',month:'long',year:'numeric'
+  });
+  let q=encodeURIComponent('trending temple darshan shorts '+today);
+  window.open('https://www.youtube.com/results?search_query='+q+'&sp=EgIYAQ%253D%253D','_blank');
+}
 render();
 </script>
 </body>
