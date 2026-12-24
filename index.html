@@ -72,6 +72,7 @@ footer a{color:#ffcc80}
 <button onclick="setService('hospitals',this)">🏥 Hospitals</button>
 <button onclick="setService('fuel',this)">⛽ Fuel Stations</button>
 <button onclick="openTrendingShorts()" style="background:#ff0000;color:#fff"> 🔥 Daily Trending Temple Shorts</button>
+<button onclick="openTempleNews()" style="background:#1565c0;color:#fff">📰 Daily Temple News</button>
 </div>
 
 <div class="seasons">
@@ -575,6 +576,10 @@ window.onclick=function(e){
   });
   let q=encodeURIComponent('trending temple darshan shorts '+today);
   window.open('https://www.youtube.com/results?search_query='+q+'&sp=EgIYAQ%253D%253D','_blank');
+}
+  function openTempleNews(){
+  let q=encodeURIComponent('temple darshan news India');
+  window.open('https://news.google.com/search?q='+q+'&hl=en-IN&gl=IN&ceid=IN:en','_blank');
 }
 render();
 </script>
