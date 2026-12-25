@@ -635,37 +635,41 @@ function installApp(){
     alert('Click the browser menu (⋮) and select "Add to Home screen" / "Install app"');
   }
 }
-  async function loadShorts(){
+  let nextToken='';
+let loadingShorts=false;
+let shortsLoaded=false;
+async function loadShorts(){
+  if(loadingShorts) return;
+  loadingShorts=true;
   const API_KEY='AIzaSyCXeRw-ZJftDXJIQmJbLXm8_6ldJcODiVk';
   const q=encodeURIComponent('temple darshan shorts');
-const after=new Date(Date.now()-7*24*60*60*1000).toISOString();
-const url=`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoDuration=short&order=viewCount&publishedAfter=${after}&maxResults=20&regionCode=IN&q=${q}&key=${API_KEY}`;
+  const after=new Date(Date.now()-7*24*60*60*1000).toISOString();
+  const url=`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoDuration=short&order=viewCount&publishedAfter=${after}&maxResults=10&regionCode=IN&pageToken=${nextToken}&q=${q}&key=${API_KEY}`;
   try{
     const r=await fetch(url);
     const d=await r.json();
-    document.getElementById('shortsBox').innerHTML=d.items.map(v=>
-     `<iframe src="https://www.youtube.com/embed/${v.id.videoId}" frameborder="0" allowfullscreen style="display:block;width:min(100vw,450px);height:100dvh;margin:auto;scroll-snap-align:start"></iframe>`
+    nextToken=d.nextPageToken||'';
+    document.getElementById('shortsBox').innerHTML+=d.items.map(v=>
+      `<iframe src="https://www.youtube.com/embed/${v.id.videoId}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${v.id.videoId}" allow="autoplay; encrypted-media" frameborder="0" allowfullscreen style="display:block;width:min(100vw,450px);height:100dvh;margin:auto;scroll-snap-align:start"></iframe>`
     ).join('');
-  }catch(e){
-    document.getElementById('shortsBox').innerHTML='Shorts load avvaledhu';
-  }
+  }catch(e){}
+  loadingShorts=false;
 }
-loadShorts();
-  let shortsLoaded=false;
+document.getElementById('shortsBox').addEventListener('scroll',function(){
+  if(this.scrollTop+this.clientHeight>this.scrollHeight-1000 && nextToken){
+    loadShorts();
+  }
+});
 function openTrendingShorts(){
   const sec=document.getElementById('shortsSection');
-  if(sec.style.display==='none'){
-    sec.style.display='block';
-    if(!shortsLoaded){ loadShorts(); shortsLoaded=true; }
-    sec.scrollIntoView({behavior:'smooth'});
-  }else{
-    sec.style.display='none';
-  }
+  sec.style.display='block';
+  if(!shortsLoaded){ loadShorts(); shortsLoaded=true; }
 }
-  function closeShorts(){
+function closeShorts(){
   document.getElementById('shortsSection').style.display='none';
   document.getElementById('shortsBox').innerHTML='';
   shortsLoaded=false;
+  nextToken='';
 }
 render();
 </script>
