@@ -467,7 +467,7 @@ function resetRender(){visibleCount=24;render();}
 function loadMore(){visibleCount+=24;render();}
 
 function serviceName(){
-  return {temples:'🛕 Temple Search',routes:'🧭 Exact Route',buses:'🚌 Buses',trains:'🚆 Trains',flights:'✈️ Flights',cabs:'🚖 Cab Route',hotels:'🏨 Hotels',hospitals:'🏥 Hospitals',fuel:'⛽ Fuel Stations',pooja:'🪔 Pooja Stores'}[currentService];
+  return {temples:'🛕 Temple Search',routes:'🧭 Exact Route',buses:'🚌 Bus Route',trains:'🚆 Trains',flights:'✈️ Flights',cabs:'🚖 Cab Route',hotels:'🏨 Hotels',hospitals:'🏥 Hospitals',fuel:'⛽ Fuel Stations',pooja:'🪔 Pooja Stores'}[currentService];
 }
 function serviceLink(t){
   let place=encodeURIComponent(t.name+' '+t.city+' '+t.state);
@@ -476,8 +476,8 @@ function serviceLink(t){
   let links={
     temples:'https://www.google.com/search?q='+place,
     routes:'https://www.google.com/maps/dir/?api=1&origin='+origin+'&destination='+place+'&travelmode=driving',
-    buses:'https://bitli.in/ToKnOlr',
-    trains:'https://bitli.in/ToKnOlr',
+    buses:'https://www.google.com/maps/dir/?api=1&origin='+origin+'&destination='+place+'&travelmode=transit',
+    trains:'https://www.google.com/search?q=train+to+'+city+'+nearest+railway+station+for+'+place,
     flights:'https://bitli.in/4TcAcgo',
     cabs:'https://www.google.com/maps/dir/?api=1&origin='+origin+'&destination='+place+'&travelmode=driving',
     hotels:'https://bitli.in/3oChn0g',
