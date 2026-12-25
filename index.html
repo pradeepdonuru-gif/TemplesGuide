@@ -467,7 +467,7 @@ function resetRender(){visibleCount=24;render();}
 function loadMore(){visibleCount+=24;render();}
 
 function serviceName(){
-  return {temples:'🛕 Temple Search',routes:'🧭 Exact Route',buses:'🚌 Bus Route',trains:'🚆 Trains',flights:'✈️ Flights',cabs:'🚖 Cab Route',hotels:'🏨 Hotels',hospitals:'🏥 Hospitals',fuel:'⛽ Fuel Stations',pooja:'🪔 Pooja Stores'}[currentService];
+  return {temples:'🛕 Temple Search',routes:'🧭 Exact Route',buses:'🚌 Buses',trains:'🚆 Trains',flights:'✈️ Flights',cabs:'🚖 Cab Route',hotels:'🏨 Hotels',hospitals:'🏥 Hospitals',fuel:'⛽ Fuel Stations',pooja:'🪔 Pooja Stores'}[currentService];
 }
 function serviceLink(t){
   let place=encodeURIComponent(t.name+' '+t.city+' '+t.state);
