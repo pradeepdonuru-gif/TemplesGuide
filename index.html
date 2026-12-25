@@ -665,7 +665,7 @@ async function loadShorts(){
     const box=document.getElementById('shortsBox');
     d.items.forEach(v=>{
       const f=document.createElement('iframe');
-      f.dataset.src=`https://www.youtube.com/embed/${v.id.videoId}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${v.id.videoId}&enablejsapi=1`;
+      f.dataset.src=`https://www.youtube.com/embed/${v.id.videoId}?autoplay=0&mute=0&playsinline=1&loop=1&playlist=${v.id.videoId}&enablejsapi=1`;
       f.allow='autoplay; encrypted-media';
       f.allowFullscreen=true;
       f.style.cssText='display:block;width:min(100vw,450px);height:100dvh;margin:auto;border:0;scroll-snap-align:start;background:#000';
