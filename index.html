@@ -73,6 +73,7 @@ footer a{color:#ffcc80}
 
 <div class="tabs" id="serviceTabs">
 <button class="active" onclick="setService('temples',this)">🛕 Temples</button>
+<button onclick="setService('pooja',this)">🪔 Pooja Stores</button>
 <button onclick="setService('routes',this)">🧭 Routes</button>
 <button onclick="setService('buses',this)">🚌 Buses</button>
 <button onclick="setService('trains',this)">🚆 Trains</button>
@@ -81,8 +82,8 @@ footer a{color:#ffcc80}
 <button onclick="setService('hotels',this)">🏨 Hotels</button>
 <button onclick="setService('hospitals',this)">🏥 Hospitals</button>
 <button onclick="setService('fuel',this)">⛽ Fuel Stations</button>
-<button onclick="openTrendingShorts()" style="background:#ff0000;color:#fff"> 🔥 Temple Shorts</button>
-<button onclick="openTempleNews()" style="background:#1565c0;color:#fff">📰 Temple News</button>
+<button onclick="openTrendingShorts()" style="background:#ff0000;color:#fff"> 🔥 Shorts</button>
+<button onclick="openTempleNews()" style="background:#1565c0;color:#fff">📰 News</button>
 <button id="installBtn" onclick="installApp()" style="background:#2e7d32;color:#fff">📱 Download App</button>
 </div>
 <div id="shortsSection" style="display:none;position:fixed;inset:0;background:#000;z-index:9999">
@@ -466,7 +467,7 @@ function resetRender(){visibleCount=24;render();}
 function loadMore(){visibleCount+=24;render();}
 
 function serviceName(){
-  return {temples:'🛕 Temple Search',routes:'🧭 Exact Route',buses:'🚌 Bus Route',trains:'🚆 Trains',flights:'✈️ Flights',cabs:'🚖 Cab Route',hotels:'🏨 Hotels',hospitals:'🏥 Hospitals',fuel:'⛽ Fuel Stations'}[currentService];
+  return {temples:'🛕 Temple Search',routes:'🧭 Exact Route',buses:'🚌 Bus Route',trains:'🚆 Trains',flights:'✈️ Flights',cabs:'🚖 Cab Route',hotels:'🏨 Hotels',hospitals:'🏥 Hospitals',fuel:'⛽ Fuel Stations',pooja:'🪔 Pooja Stores'}[currentService];
 }
 function serviceLink(t){
   let place=encodeURIComponent(t.name+' '+t.city+' '+t.state);
@@ -481,7 +482,8 @@ function serviceLink(t){
     cabs:'https://www.google.com/maps/dir/?api=1&origin='+origin+'&destination='+place+'&travelmode=driving',
     hotels:'https://bitli.in/3oChn0g',
     hospitals:'https://www.google.com/maps/search/hospital+near+'+place,
-    fuel:'https://www.google.com/maps/search/petrol+pump+fuel+station+near+'+place
+    fuel:'https://www.google.com/maps/search/petrol+pump+fuel+station+near+'+place,
+    pooja:'https://www.google.com/maps/search/pooja+samagri+store+near+'+place
   };
   return links[currentService];
 }
@@ -560,6 +562,7 @@ async function openTemple(id){
     <h3>📜 Temple History</h3>
     <p id="historyText">Loading history...</p>
     <div class="serviceGrid">
+      <a style="background:#6a1b9a" target="_blank" href="https://www.google.com/maps/search/pooja+samagri+store+near+${place}">🪔 Pooja Stores</a>
       <a style="background:#1565c0" target="_blank" href="https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${place}&travelmode=driving">🧭 Exact Route</a>
       <a style="background:#2e7d32" target="_blank" href="https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${place}&travelmode=transit">🚌 Buses</a>
       <a style="background:#6a1b9a" target="_blank" href="https://www.google.com/search?q=train+to+${city}+nearest+railway+station">🚆 Trains</a>
