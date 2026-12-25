@@ -639,13 +639,23 @@ function installApp(){
   let nextToken='';
 let loadingShorts=false;
 let shortsLoaded=false;
+let soundOn=false;
 const shortObserver=new IntersectionObserver(es=>{
   es.forEach(e=>{
     if(e.isIntersecting){
       document.querySelectorAll('#shortsBox iframe').forEach(f=>{
         if(f!==e.target) f.removeAttribute('src');
       });
-      if(!e.target.src) e.target.src=e.target.dataset.src;
+      if(!e.target.src){
+        e.target.src=e.target.dataset.src;
+        e.target.onload=function(){
+          if(soundOn){
+            setTimeout(()=>{
+              e.target.contentWindow.postMessage(JSON.stringify({event:'command',func:'unMute',args:[]}),'*');
+            },800);
+          }
+        };
+      }
     }
   });
 },{root:document.getElementById('shortsBox'),threshold:0.7});
@@ -692,7 +702,6 @@ function closeShorts(){
   shortsLoaded=false;
   nextToken='';
 }
-  let soundOn=false;
 function toggleSound(){
   soundOn=!soundOn;
   document.getElementById('soundBtn').textContent=soundOn?'🔊':'🔇';
