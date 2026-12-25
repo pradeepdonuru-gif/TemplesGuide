@@ -637,8 +637,9 @@ function installApp(){
 }
   async function loadShorts(){
   const API_KEY='AIzaSyCXeRw-ZJftDXJIQmJbLXm8_6ldJcODiVk';
-  const q=encodeURIComponent('temple darshan shorts Tirupati');
-  const url=`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoDuration=short&order=date&maxResults=12&regionCode=IN&q=${q}&key=${API_KEY}`;
+  const q=encodeURIComponent('temple darshan shorts');
+const after=new Date(Date.now()-7*24*60*60*1000).toISOString();
+const url=`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoDuration=short&order=viewCount&publishedAfter=${after}&maxResults=20&regionCode=IN&q=${q}&key=${API_KEY}`;
   try{
     const r=await fetch(url);
     const d=await r.json();
