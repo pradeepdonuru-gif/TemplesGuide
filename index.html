@@ -691,6 +691,8 @@ document.getElementById('shortsBox').addEventListener('scroll',function(){
   }
 });
 function openTrendingShorts(){
+  soundOn=false;
+  document.getElementById('soundBtn').textContent='🔇';
   document.getElementById('shortsSection').style.display='block';
   document.getElementById('shortsBox').innerHTML='';
   nextToken='';
