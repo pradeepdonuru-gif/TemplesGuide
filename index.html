@@ -82,6 +82,10 @@ footer a{color:#ffcc80}
 <button onclick="setService('hospitals',this)">🏥 Hospitals</button>
 <button onclick="setService('fuel',this)">⛽ Fuel Stations</button>
 <button onclick="openTrendingShorts()" style="background:#ff0000;color:#fff"> 🔥 Temple Shorts</button>
+  <div id="shortsSection" style="display:none">
+  <h2 style="margin:16px 10px 4px">🛕 Daily Temple Shorts</h2>
+  <div id="shortsBox" style="display:flex;gap:12px;overflow-x:auto;padding:10px">Loading Shorts...</div>
+</div>
 <button onclick="openTempleNews()" style="background:#1565c0;color:#fff">📰 Temple News</button>
 <button id="installBtn" onclick="installApp()" style="background:#2e7d32;color:#fff">📱 Download App</button>
 </div>
@@ -629,6 +633,32 @@ function installApp(){
     installPrompt.prompt();
   }else{
     alert('Click the browser menu (⋮) and select "Add to Home screen" / "Install app"');
+  }
+}
+  async function loadShorts(){
+  const API_KEY='AIzaSyCXeRw-ZJftDXJIQmJbLXm8_6ldJcODiVk';
+  const q=encodeURIComponent('temple darshan shorts Tirupati');
+  const url=`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoDuration=short&order=date&maxResults=12&regionCode=IN&q=${q}&key=${API_KEY}`;
+  try{
+    const r=await fetch(url);
+    const d=await r.json();
+    document.getElementById('shortsBox').innerHTML=d.items.map(v=>
+      `<iframe width="220" height="390" src="https://www.youtube.com/embed/${v.id.videoId}" frameborder="0" allowfullscreen style="border-radius:16px;flex:0 0 auto"></iframe>`
+    ).join('');
+  }catch(e){
+    document.getElementById('shortsBox').innerHTML='Shorts load avvaledhu';
+  }
+}
+loadShorts();
+  let shortsLoaded=false;
+function openTrendingShorts(){
+  const sec=document.getElementById('shortsSection');
+  if(sec.style.display==='none'){
+    sec.style.display='block';
+    if(!shortsLoaded){ loadShorts(); shortsLoaded=true; }
+    sec.scrollIntoView({behavior:'smooth'});
+  }else{
+    sec.style.display='none';
   }
 }
 render();
