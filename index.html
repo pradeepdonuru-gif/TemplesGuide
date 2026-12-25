@@ -85,9 +85,9 @@ footer a{color:#ffcc80}
 <button onclick="openTempleNews()" style="background:#1565c0;color:#fff">📰 Temple News</button>
 <button id="installBtn" onclick="installApp()" style="background:#2e7d32;color:#fff">📱 Download App</button>
 </div>
-<div id="shortsSection" style="display:none">
-  <h2 style="margin:16px 10px 4px">🛕 Daily Temple Shorts</h2>
-  <div id="shortsBox" style="display:flex;gap:12px;overflow-x:auto;padding:10px">Loading Shorts...</div>
+<div id="shortsSection" style="display:none;position:fixed;inset:0;background:#000;z-index:9999">
+  <button onclick="closeShorts()" style="position:absolute;top:12px;left:12px;z-index:2;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:20px">✕</button>
+  <div id="shortsBox" style="height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory"></div>
 </div>
 
 <div class="seasons">
@@ -643,7 +643,7 @@ function installApp(){
     const r=await fetch(url);
     const d=await r.json();
     document.getElementById('shortsBox').innerHTML=d.items.map(v=>
-      `<iframe width="220" height="390" src="https://www.youtube.com/embed/${v.id.videoId}" frameborder="0" allowfullscreen style="border-radius:16px;flex:0 0 auto"></iframe>`
+     `<iframe src="https://www.youtube.com/embed/${v.id.videoId}" frameborder="0" allowfullscreen style="display:block;width:min(100vw,450px);height:100dvh;margin:auto;scroll-snap-align:start"></iframe>`
     ).join('');
   }catch(e){
     document.getElementById('shortsBox').innerHTML='Shorts load avvaledhu';
@@ -660,6 +660,11 @@ function openTrendingShorts(){
   }else{
     sec.style.display='none';
   }
+}
+  function closeShorts(){
+  document.getElementById('shortsSection').style.display='none';
+  document.getElementById('shortsBox').innerHTML='';
+  shortsLoaded=false;
 }
 render();
 </script>
