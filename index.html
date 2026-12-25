@@ -638,20 +638,39 @@ function installApp(){
   let nextToken='';
 let loadingShorts=false;
 let shortsLoaded=false;
+const shortObserver=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      document.querySelectorAll('#shortsBox iframe').forEach(f=>{
+        if(f!==e.target) f.removeAttribute('src');
+      });
+      if(!e.target.src) e.target.src=e.target.dataset.src;
+    }
+  });
+},{root:document.getElementById('shortsBox'),threshold:0.7});
 async function loadShorts(){
   if(loadingShorts) return;
   loadingShorts=true;
   const API_KEY='AIzaSyCXeRw-ZJftDXJIQmJbLXm8_6ldJcODiVk';
-  const q=encodeURIComponent('temple darshan shorts');
-  const after=new Date(Date.now()-7*24*60*60*1000).toISOString();
+  const queries=['temple darshan shorts','Tirupati darshan shorts','Ayodhya Ram Mandir shorts','Kashi Vishwanath shorts','Srisailam temple shorts','Yadadri temple shorts','Shirdi Sai Baba shorts','Mahakal Ujjain shorts'];
+  if(!nextToken) window.currentQ=queries[Math.floor(Math.random()*queries.length)];
+  const q=encodeURIComponent(window.currentQ);
+  const after=new Date(Date.now()-30*24*60*60*1000).toISOString();
   const url=`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoDuration=short&order=viewCount&publishedAfter=${after}&maxResults=10&regionCode=IN&pageToken=${nextToken}&q=${q}&key=${API_KEY}`;
   try{
     const r=await fetch(url);
     const d=await r.json();
     nextToken=d.nextPageToken||'';
-    document.getElementById('shortsBox').innerHTML+=d.items.map(v=>
-      `<iframe src="https://www.youtube.com/embed/${v.id.videoId}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${v.id.videoId}" allow="autoplay; encrypted-media" frameborder="0" allowfullscreen style="display:block;width:min(100vw,450px);height:100dvh;margin:auto;scroll-snap-align:start"></iframe>`
-    ).join('');
+    const box=document.getElementById('shortsBox');
+    d.items.forEach(v=>{
+      const f=document.createElement('iframe');
+      f.dataset.src=`https://www.youtube.com/embed/${v.id.videoId}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${v.id.videoId}`;
+      f.allow='autoplay; encrypted-media';
+      f.allowFullscreen=true;
+      f.style.cssText='display:block;width:min(100vw,450px);height:100dvh;margin:auto;border:0;scroll-snap-align:start;background:#000';
+      box.appendChild(f);
+      shortObserver.observe(f);
+    });
   }catch(e){}
   loadingShorts=false;
 }
@@ -661,9 +680,10 @@ document.getElementById('shortsBox').addEventListener('scroll',function(){
   }
 });
 function openTrendingShorts(){
-  const sec=document.getElementById('shortsSection');
-  sec.style.display='block';
-  if(!shortsLoaded){ loadShorts(); shortsLoaded=true; }
+  document.getElementById('shortsSection').style.display='block';
+  document.getElementById('shortsBox').innerHTML='';
+  nextToken='';
+  loadShorts();
 }
 function closeShorts(){
   document.getElementById('shortsSection').style.display='none';
