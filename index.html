@@ -648,10 +648,13 @@ const shortObserver=new IntersectionObserver(es=>{
       });
       if(!e.target.src){
         e.target.src=e.target.dataset.src;
-        e.target.onload=function(){
+                e.target.onload=function(){
           if(soundOn){
             setTimeout(()=>{
               e.target.contentWindow.postMessage(JSON.stringify({event:'command',func:'unMute',args:[]}),'*');
+              setTimeout(()=>{
+                e.target.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}),'*');
+              },300);
             },800);
           }
         };
