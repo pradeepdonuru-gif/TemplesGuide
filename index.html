@@ -94,7 +94,12 @@ footer a{color:#ffcc80}
 <button id="locationBtn" onclick="getMyLocation()">📍 Use My Location For Exact Route</button>
 <div id="locationText" style="font-size:13px"></div>
 </div>
-
+<div style="margin:12px auto;max-width:1100px">
+<a href="https://sabarimalaonline.org/" target="_blank" style="display:block;background:#111;color:#ffcc00;text-decoration:none;padding:15px;border-radius:16px;font-weight:bold">
+🎫 Sabarimala Virtual-Q Ticket Booking - FREE<br>
+<span style="color:#fff;font-size:13px">Official Website lo Book Cheyandi • Spot Booking Ledhu</span>
+</a>
+</div>
 <div class="tabs" id="serviceTabs">
 <button class="active" onclick="setService('temples',this)">🛕 Temples</button>
 <button onclick="setService('pooja',this)">🪔 Pooja Stores</button>
@@ -586,6 +591,7 @@ async function openTemple(id){
     <h3>📜 Temple History</h3>
     <p id="historyText">Loading history...</p>
     <div class="serviceGrid">
+    ${t.name.includes('Sabarimala')?'<a style="background:#111;color:#ffcc00" target="_blank" href="https://sabarimalaonline.org/">🎫 Book Sabarimala Ticket - FREE</a>':''}
       <a style="background:#6a1b9a" target="_blank" href="https://www.google.com/maps/search/pooja+samagri+store+near+${place}">🪔 Pooja Stores</a>
       <a style="background:#1565c0" target="_blank" href="https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${place}&travelmode=driving">🧭 Exact Route</a>
       <a style="background:#2e7d32" target="_blank" href="https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${place}&travelmode=transit">🚌 Buses</a>
